@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Adex Welcome Screen</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f172a;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.loader{
+    width:60px;
+    height:60px;
+    border:6px solid #ffffff33;
+    border-top:6px solid #fff;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin:auto;
+}
+
+p{
+    margin-top:20px;
+    font-size:18px;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Welcome to Adex</h1>
+
+    <div class="loader"></div>
+
+    <p id="countdown">Loading... 5</p>
+</div>
+
+<script>
+let time = 5;
+
+const countdown = document.getElementById("countdown");
+
+const timer = setInterval(() => {
+    time--;
+    countdown.innerText = "Loading... " + time;
+
+    if(time <= 0){
+        clearInterval(timer);
+
+        // Open main page
+        window.location.href = "home.html";
+    }
+}, 1000);
+</script>
+
+</body>
+</html>
